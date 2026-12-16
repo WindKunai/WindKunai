@@ -1,8 +1,12 @@
 # 👋 Hey, I'm Mathias Elstrøm
 
+<div align="center">
+
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&multiline=true&width=900&height=100&lines=Hey%2C+I'm+Mathias+Elstr%C3%B8m+%F0%9F%91%8B;MSc+Computer+Science+%40+NTNU)](https://git.io/typing-svg)
 
 ![Profile views](https://komarev.com/ghpvc/?username=WindKunai&style=flat-square&color=58A6FF)
+
+</div>
 
 ---
 
@@ -46,9 +50,9 @@ func main() {
 
 **AI-powered visual water leakage detection**
 
-LeakSeek is a computer vision system developed to automatically detect visible water leakage during tank testing. Using camera images of tank surfaces, trained object detection models identify water droplets that may indicate leakage.
+LeakSeek is a computer vision system developed to detect visible water leakage during tank testing. It uses camera images of tank surfaces and trained deep learning models to identify water droplets that may indicate leakage.
 
-The project combines dataset creation, manual image annotation, image processing, and deep learning to turn visual inspection into an automated detection process.
+The project involved building the image dataset, manually annotating water droplets, experimenting with image processing and feature extraction, and training object detection models. The resulting YOLO models successfully identify water droplets in test images across different tank configurations and surface conditions.
 
 ### The system
 
@@ -58,47 +62,43 @@ The project combines dataset creation, manual image annotation, image processing
 
 ### Dataset creation and annotation
 
-A significant part of the project involved collecting and manually annotating images to create training data for the detection models.
+A significant part of the project involved collecting and manually annotating images to create labelled training data.
 
 Images were collected using mobile phone cameras and Raspberry Pi Camera Module 3, covering different tank configurations and surface conditions. Water droplets were manually annotated using **CVAT**, producing labelled datasets suitable for object detection training.
 
-![LeakSeek image annotation](img/annotation.jpg)
+![LeakSeek image annotation](img/annotation.png)
 
-*Manual annotation of water droplets to create labelled training data.*
+*Manual annotation of water droplets in collected images.*
 
-![LeakSeek tank image annotation](img/annotation-tank.jpg)
+![LeakSeek tank and water annotation](img/annotation%20tank%20and%20water.png)
 
-*Annotating water droplets across tank surfaces.*
+*Annotated tank images showing water droplets and their surrounding surfaces.*
 
 ### Image processing and feature extraction
 
-Water droplets can be difficult to distinguish from their surroundings due to reflections, surface textures, lighting conditions, and low visual contrast. I therefore explored image-processing techniques to emphasise relevant visual features and make droplets easier to identify.
+Water droplets can be difficult to distinguish from their surroundings due to reflections, surface textures, lighting conditions, and low visual contrast. I explored several image-processing techniques to emphasise relevant visual features and make droplets easier to distinguish.
 
 The techniques included:
 
-- **Edge enhancement:** Boosting edges to emphasise droplet boundaries and local shape information.
 - **CLAHE:** Contrast Limited Adaptive Histogram Equalization, improving local contrast while limiting excessive amplification of image noise.
-- **Sobel gradient magnitude:** Extracting gradient strength to highlight areas with rapid intensity changes, helping expose droplet boundaries and surface details.
+- **Edge enhancement:** Boosting image edges to emphasise droplet boundaries and local shape information.
+- **Morphological gradient:** Highlighting object boundaries through morphological image operations.
+- **Scharr/Sobel gradient magnitude:** Extracting gradient strength to highlight areas with rapid intensity changes.
 
-These techniques were investigated as additional image representations and features for the computer vision pipeline.
+These techniques were investigated as additional image representations and features for the custom CNN approach.
 
-![LeakSeek edge enhancement](img/edge-boost.jpg)
-
-*Edge enhancement to emphasise droplet boundaries.*
-
-![LeakSeek CLAHE](img/clahe.jpg)
-
-*CLAHE applied to improve local image contrast.*
-
-![LeakSeek Sobel magnitude](img/sobel-magnitude.jpg)
-
-*Sobel gradient magnitude highlighting local intensity changes and edges.*
+| Image processing technique | Result |
+|:---:|:---:|
+| **CLAHE** | ![CLAHE](img/img1_CLAHE.png) |
+| **Edge enhancement** | ![Edge enhancement](img/img1_EdgeBoost.png) |
+| **Morphological gradient** | ![Morphological gradient](img/img1_MorphGradient.png) |
+| **Scharr / Sobel magnitude** | ![Sobel magnitude](img/img1_Scharr_SobelMagnitude.png) |
 
 ### Model development and training
 
-Developed and trained two different approaches to image-based water detection:
+I developed and trained two different approaches to image-based water detection:
 
-- **Custom CNN:** Built a convolutional neural network using RGB image data alongside image-processing features, including Sobel gradient magnitude and edge enhancement.
+- **Custom CNN:** A convolutional neural network using RGB image data alongside image-processing features, including Sobel gradient magnitude and edge enhancement.
 - **YOLO object detection:** Fine-tuned pretrained YOLO models to detect water droplets as a dedicated object class.
 
 The YOLO approach successfully learned to identify water droplets in test images collected from different tank configurations and surface types.
@@ -109,17 +109,29 @@ The YOLO approach successfully learned to identify water droplets in test images
 
 *Training and validation results from model development.*
 
+![YOLO precision-recall curve](img/BoxPR_curve.png)
+
+*Precision-recall curve for the trained object detection model.*
+
+![YOLO F1 curve](img/BoxF1_curve.png)
+
+*F1 confidence curve showing the relationship between confidence threshold and detection performance.*
+
+![YOLO confusion matrix](img/confusion_matrix.png)
+
+*Confusion matrix showing the model's classification results.*
+
+![LeakSeek successful water detection](img/good%20accuracy%20prediction%20showing%20model.jpg)
+
+*Example of a successful water droplet detection by the trained model.*
+
 ![LeakSeek water detection predictions](img/predictions.jpg)
 
 *Example predictions showing the model identifying water droplets in test images.*
 
-![LeakSeek successful model prediction](img/model.jpg)
-
-*Example of a successful water droplet detection by the trained model.*
-
 ### Detection examples
 
-The following examples illustrate the model's detection performance, including correct detections, false positives, correct rejections, and missed detections.
+The following examples illustrate different detection outcomes, including correct detections, false positives, correct rejections, and missed detections.
 
 | True Positive | False Positive |
 |:---:|:---:|
