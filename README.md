@@ -48,13 +48,51 @@ func main() {
 
 LeakSeek is a computer vision system developed to automatically detect visible water leakage during tank testing. Using camera images of tank surfaces, trained object detection models identify water droplets that may indicate leakage.
 
-The project combines dataset creation, image annotation, computer vision, and deep learning to turn visual inspection into an automated detection process.
+The project combines dataset creation, manual image annotation, image processing, and deep learning to turn visual inspection into an automated detection process.
 
 ### The system
 
 ![LeakSeek tank testing setup](img/tank.jpg)
 
 *Tank setup used to collect images for model training and evaluation.*
+
+### Dataset creation and annotation
+
+A significant part of the project involved collecting and manually annotating images to create training data for the detection models.
+
+Images were collected using mobile phone cameras and Raspberry Pi Camera Module 3, covering different tank configurations and surface conditions. Water droplets were manually annotated using **CVAT**, producing labelled datasets suitable for object detection training.
+
+![LeakSeek image annotation](img/annotation.jpg)
+
+*Manual annotation of water droplets to create labelled training data.*
+
+![LeakSeek tank image annotation](img/annotation-tank.jpg)
+
+*Annotating water droplets across tank surfaces.*
+
+### Image processing and feature extraction
+
+Water droplets can be difficult to distinguish from their surroundings due to reflections, surface textures, lighting conditions, and low visual contrast. I therefore explored image-processing techniques to emphasise relevant visual features and make droplets easier to identify.
+
+The techniques included:
+
+- **Edge enhancement:** Boosting edges to emphasise droplet boundaries and local shape information.
+- **CLAHE:** Contrast Limited Adaptive Histogram Equalization, improving local contrast while limiting excessive amplification of image noise.
+- **Sobel gradient magnitude:** Extracting gradient strength to highlight areas with rapid intensity changes, helping expose droplet boundaries and surface details.
+
+These techniques were investigated as additional image representations and features for the computer vision pipeline.
+
+![LeakSeek edge enhancement](img/edge-boost.jpg)
+
+*Edge enhancement to emphasise droplet boundaries.*
+
+![LeakSeek CLAHE](img/clahe.jpg)
+
+*CLAHE applied to improve local image contrast.*
+
+![LeakSeek Sobel magnitude](img/sobel-magnitude.jpg)
+
+*Sobel gradient magnitude highlighting local intensity changes and edges.*
 
 ### Model development and training
 
@@ -65,15 +103,6 @@ Developed and trained two different approaches to image-based water detection:
 
 The YOLO approach successfully learned to identify water droplets in test images collected from different tank configurations and surface types.
 
-### Dataset engineering
-
-- Collected images using mobile phone cameras and Raspberry Pi Camera Module 3.
-- Built datasets containing both water droplets and non-leakage examples.
-- Annotated images using **CVAT**.
-- Converted annotations into YOLO-compatible training data.
-- Prepared separate training and validation datasets.
-- Trained and evaluated models across different tank configurations.
-
 ### Training and detection results
 
 ![LeakSeek model training results](img/results.png)
@@ -83,6 +112,10 @@ The YOLO approach successfully learned to identify water droplets in test images
 ![LeakSeek water detection predictions](img/predictions.jpg)
 
 *Example predictions showing the model identifying water droplets in test images.*
+
+![LeakSeek successful model prediction](img/model.jpg)
+
+*Example of a successful water droplet detection by the trained model.*
 
 ### Detection examples
 
