@@ -1,12 +1,8 @@
-&#x20;\<div align="center">
+# 👋 Hey, I'm Mathias Elstrøm
 
-\<!-- Dynamic typing header -->
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&multiline=true&width=900&height=100&lines=Hey%2C+I'm+Mathias+Elstr%C3%B8m+%F0%9F%91%8B;MSc+Computer+Science+%40+NTNU)](https://git.io/typing-svg)
 
-
-
-\<img src="[https://komarev.com/ghpvc/?username=WindKunai&style=flat-square&color=58A6FF](https://komarev.com/ghpvc/?username=WindKunai\&style=flat-square\&color=58A6FF)" alt="Profile views" />
-
-\</div>
+![Profile views](https://komarev.com/ghpvc/?username=WindKunai&style=flat-square&color=58A6FF)
 
 ---
 
@@ -30,15 +26,16 @@ type Developer struct {
 
 func main() {
     me := Developer{
-        Name:       "Mathias Elstrøm",
-        GradYear:   2027,
-        University: "NTNU – Norwegian University of Science and Technology",
-        Degree:     "Master's in Computer Science",
-        Focus:      []string{"Databases", "Database Systems", "AI/ML", "Computer Vision"},
-        Thesis:     "Building a tool for training AI to recognize numerical values and their semantic context",
-        Languages:  []string{"C#/.NET", "Go", "Rust", "Python", "MATLAB"},
+        Name:        "Mathias Elstrøm",
+        GradYear:    2027,
+        University:  "NTNU – Norwegian University of Science and Technology",
+        Degree:      "Master's in Computer Science",
+        Focus:       []string{"Databases", "Database Systems", "AI/ML", "Computer Vision"},
+        Thesis:      "Building a tool for training AI to recognize numerical values and their semantic context",
+        Languages:   []string{"C#/.NET", "Go", "Rust", "Python", "MATLAB"},
         CurrentGoal: "Building practical software and machine learning systems.",
     }
+
     fmt.Printf("Hello, World! I'm %s 👋\n", me.Name)
 }
 ```
@@ -47,165 +44,137 @@ func main() {
 
 ## 🚀 Featured Project: LeakSeek
 
-**AI-powered visual water leak detection**
+**AI-powered visual water leakage detection**
 
-LeakSeek is a computer vision project investigating how machine learning can automate the detection of water leakage during tank testing. The system uses camera images of tank surfaces to identify visible water droplets and potential leakage, reducing the need for continuous manual inspection.
+LeakSeek is a computer vision system developed to automatically detect visible water leakage during tank testing. Using camera images of tank surfaces, trained object detection models identify water droplets that may indicate leakage.
 
-The project involved building image datasets, annotating water droplets, training object detection models, and evaluating their ability to identify leakage across different tank surfaces and environments.
+The project combines dataset creation, image annotation, computer vision, and deep learning to turn visual inspection into an automated detection process.
 
-\<div align="center">
+### The system
 
-\<img src="img/tank.jpg" width="75%" alt="Tank setup used for LeakSeek development" />
+![LeakSeek tank testing setup](img/tank.jpg)
 
 *Tank setup used to collect images for model training and evaluation.*
 
-\</div>
+### Model development and training
 
-### Model training and development
+Developed and trained two different approaches to image-based water detection:
 
-The project explored two approaches to visual detection:
-
-- **Custom CNN:** Developed a convolutional neural network using RGB images alongside image-processing features such as Sobel gradients and edge enhancement.
+- **Custom CNN:** Built a convolutional neural network using RGB image data alongside image-processing features, including Sobel gradient magnitude and edge enhancement.
 - **YOLO object detection:** Fine-tuned pretrained YOLO models to detect water droplets as a dedicated object class.
 
-The YOLO approach was used to train models on images collected from different tank configurations, allowing the detection system to identify water droplets under varying visual conditions.
+The YOLO approach successfully learned to identify water droplets in test images collected from different tank configurations and surface types.
 
-### Dataset and annotation
+### Dataset engineering
 
 - Collected images using mobile phone cameras and Raspberry Pi Camera Module 3.
 - Built datasets containing both water droplets and non-leakage examples.
 - Annotated images using **CVAT**.
 - Converted annotations into YOLO-compatible training data.
-- Trained and evaluated models using separate training and validation datasets.
+- Prepared separate training and validation datasets.
+- Trained and evaluated models across different tank configurations.
 
-### Detection results
+### Training and detection results
 
-The trained object detection models were able to identify visible water droplets in test images, demonstrating the potential of camera-based leakage detection.
+![LeakSeek model training results](img/results.png)
 
-\<div align="center">
+*Training and validation results from model development.*
 
-\<img src="img/results.png" width="85%" alt="LeakSeek model training results" />
+![LeakSeek water detection predictions](img/predictions.jpg)
 
-*Model training and evaluation results.*
+*Example predictions showing the model identifying water droplets in test images.*
 
-\<img src="img/predictions.jpg" width="85%" alt="LeakSeek water droplet detection predictions" />
+### Detection examples
 
-*Example predictions from the trained detection model.*
+The following examples illustrate the model's detection performance, including correct detections, false positives, correct rejections, and missed detections.
 
-\</div>
-
-### Example detections
-
-\<div align="center">
-
-\<table> \<tr> \<td align="center" width="50%"> \<img src="img/true positive single surface.jpg" width="100%" alt="Correct water droplet detection" /> \<strong>True Positive\</strong> \</td> \<td align="center" width="50%"> \<img src="img/false positive single surface.jpg" width="100%" alt="False positive water droplet detection" /> \<strong>False Positive\</strong> \</td> \</tr> \<tr> \<td align="center" width="50%"> \<img src="img/true negative single surface.jpg" width="100%" alt="Correct rejection of a non-leakage image" /> \<strong>True Negative\</strong> \</td> \<td align="center" width="50%"> \<img src="img/false negative single surface.jpg" width="100%" alt="Missed water droplet detection" /> \<strong>False Negative\</strong> \</td> \</tr> \</table>
-
-\</div>
+| True Positive | False Positive |
+|:---:|:---:|
+| ![True positive](img/true%20positive%20single%20surface.jpg) | ![False positive](img/false%20positive%20single%20surface.jpg) |
+| **True Negative** | **False Negative** |
+| ![True negative](img/true%20negative%20single%20surface.jpg) | ![False negative](img/false%20negative%20single%20surface.jpg) |
 
 ### Technologies
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![YOLO](https://img.shields.io/badge/YOLO-111F68?style=for-the-badge)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![CVAT](https://img.shields.io/badge/CVAT-00A67E?style=for-the-badge)
+![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-A22846?style=for-the-badge&logo=raspberrypi&logoColor=white)
 
-
-
-
-\
-
-
-**Further development:** The intended system architecture uses multiple cameras to continuously monitor tank surfaces, combine detection results, and provide timely alerts when potential leakage is identified.
+**Future direction:** Expanding the detection pipeline towards multi-camera monitoring, combining detections across camera streams, and providing alerts when potential leakage is identified.
 
 ---
 
 ## 🎓 Bachelor's Thesis Spotlight
 
-\<div align="center">
-
 > **"Annotation Tool for Building Datasets for Fact-Checking Machine Learning Models"**
-
-\</div>
 
 I've built a **data annotation tool** that produces rich training datasets for ML models — teaching them not just to *see* a number, but to understand **what it means in context** to determine if a claim is truthful or deceptive.
 
 Key challenges I'm tackling:
 
-- 🗄️ **Schema design** — representing diverse numerical domains in a flexible, query-efficient database
-- 🤖 **Dataset engineering** — synthetic + real-world data pipelines for supervised learning
-- 📊 **Context modeling** — capturing units, ranges, and semantic roles alongside raw values
+- 🗄️ **Schema design** — representing diverse numerical domains in a flexible, query-efficient database.
+- 🤖 **Dataset engineering** — synthetic and real-world data pipelines for supervised learning.
+- 📊 **Context modeling** — capturing units, ranges, and semantic roles alongside raw values.
 
 ---
 
 ## 🛠️ Tech Stack
 
-\<div align="center">
-
 ### Languages
 
-
-
-
-
-\
-
+![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![MATLAB](https://img.shields.io/badge/MATLAB-0076A8?style=for-the-badge&logo=mathworks&logoColor=white)
 
 ### Databases & Data
 
-
-
-\
-
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
 
 ### Tools & Platforms
 
-
-
-\
-
-
-\</div>
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
 
 ---
 
 ## 📊 GitHub Stats
 
-\<div align="center">
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=WindKunai&show_icons=true&theme=github_dark&include_all_commits=true&count_private=true&hide_border=true)
 
-\<img height="180em" src="[https://github-readme-stats.vercel.app/api?username=WindKunai&show_icons=true&theme=github_dark&include_all_commits=true&count_private=true&hide_border=true](https://github-readme-stats.vercel.app/api?username=WindKunai\&show_icons=true\&theme=github_dark\&include_all_commits=true\&count_private=true\&hide_border=true)" />
-\<img height="180em" src="[https://github-readme-stats.vercel.app/api/top-langs/?username=WindKunai&layout=compact&theme=github_dark&hide_border=true&langs_count=8](https://github-readme-stats.vercel.app/api/top-langs/?username=WindKunai\&layout=compact\&theme=github_dark\&hide_border=true\&langs_count=8)" />
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=WindKunai&layout=compact&theme=github_dark&hide_border=true&langs_count=8)
 
-\</div>
-
-\<div align="center">
-
-
-
-\</div>
+[![GitHub Streak](https://streak-stats.demolab.com?user=WindKunai&theme=github-dark-blue&hide_border=true)](https://git.io/streak-stats)
 
 ---
 
 ## 🌱 Currently
 
-- 🧹 Creating an autonomous vacuum, running its own server and using computer vision for navigation
-- 🔩 Deepening expertise in **Rust**, specifically OpenGL for rendering and creating 3D models
-- 🗃️ Exploring advanced **database internals** — data mining, query planners & indexing strategies
-- 🤝 Open to **internships, part-time roles & thesis collaborations**
+- 🧹 Creating an autonomous vacuum, running its own server and using computer vision for navigation.
+- 🔩 Deepening expertise in **Rust**, specifically OpenGL for rendering and creating 3D models.
+- 🗃️ Exploring advanced **database internals** — data mining, query planners, and indexing strategies.
+- 🤝 Open to **internships, part-time roles, and thesis collaborations**.
 
 ---
 
 ## 📫 Let's Connect
 
-\<div align="center">
-
-
-\
-
-
-\</div>
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mathias-elstr%C3%B8m-383212262/)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mathiels@stud.ntnu.no)
+[![NTNU](https://img.shields.io/badge/NTNU-003087?style=for-the-badge&logoColor=white)](https://www.ntnu.edu/)
 
 ---
-
-\<div align="center">
 
 *"A database is just a story waiting to be queried."*
 
 ⭐️ **If something here sparks your interest — let's talk!**
-
-\</div>
